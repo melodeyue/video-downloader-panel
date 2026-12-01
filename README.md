@@ -20,13 +20,26 @@ A minimal Windows GUI wrapper around `yt-dlp` + `ffmpeg` for batch downloading v
 
 ## 准备工作
 
-先把仓库克隆或下载到本地，然后补齐三个依赖文件（都放在**同一个文件夹**里）：
+先把仓库克隆或下载到本地，然后补齐三个依赖文件（都放在**同一个文件夹**里）。
+
+### 方式一：一键安装（推荐）
+
+双击 **`安装依赖.bat`**。脚本会先列出三个依赖、当前是否就绪、各自的官方下载地址，然后让你选：
+
+- 按 `Y` —— 自动下载并放到面板目录，装完还会逐项自检能不能运行；
+- 按 `N` —— 只打印官方地址，你自己去官网下载，下好丢进同一个文件夹。
+
+已存在的文件会自动跳过，不会重复下载。也可以带参数：`安装依赖.bat -All`（全自动）、`安装依赖.bat -Only ffmpeg`（只装一项）。
+
+> 国内直连 GitHub 经常很慢或中断，建议先打开你的加速工具再运行脚本。
+
+### 方式二：手动下载
 
 | 文件 | 作用 | 获取方式 |
 | --- | --- | --- |
-| `yt-dlp.exe` | 真正去抓视频的引擎 | [下载最新版](https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp.exe) |
-| `ffmpeg.exe` | 把画面和声音合成一个文件 | [BtbN 构建版](https://github.com/BtbN/FFmpeg-Builds/releases)（取 `ffmpeg-master-latest-win64-gpl.zip` 里的 `bin\ffmpeg.exe`）或 [gyan.dev](https://www.gyan.dev/ffmpeg/builds/) |
-| `deno.exe` | 解析 YouTube 的 JS 验证题，缺了往往只能下到低画质 | [deno.com](https://deno.com) 下载 Windows 版，装好后重启 |
+| `yt-dlp.exe` | 真正去抓视频的引擎 | [GitHub Releases 直链](https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp.exe) |
+| `ffmpeg.exe` | 把画面和声音合成一个文件 | [gyan.dev essentials 包](https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip)，或 [BtbN 构建版](https://github.com/BtbN/FFmpeg-Builds/releases)。解压后只取其中的 `bin\ffmpeg.exe` |
+| `deno.exe` | 解析 YouTube 的 JS 验证题，缺了往往只能下到低画质 | [deno-x86_64-pc-windows-msvc.zip](https://github.com/denoland/deno/releases/latest/download/deno-x86_64-pc-windows-msvc.zip)，解压即得，或从 [deno.com](https://deno.com) 装完整版 |
 
 另外两件事：
 
@@ -52,13 +65,15 @@ A minimal Windows GUI wrapper around `yt-dlp` + `ffmpeg` for batch downloading v
 
 ```
 启动下载面板.bat    启动入口
+安装依赖.bat        双击一键下载三个依赖（交互式，可选自动或只给地址）
+InstallDeps.ps1     依赖安装脚本本体
 Downloader.ps1      主程序（面板逻辑、下载调度、代理探测）
 使用说明.txt         面向非技术用户的图文说明
 下载视频方法.png     操作截图
 谷歌浏览器插件/      离线安装的 Cookie 导出插件
 ```
 
-`cookies.txt`、`downloads/`、`logs/` 均为运行时生成，已被 `.gitignore` 排除，不会进入版本库。
+`cookies.txt`、`downloads/`、`logs/`、`*.exe` 均为运行时生成或本地依赖，已被 `.gitignore` 排除，不会进入版本库。
 
 ## 排错
 
@@ -69,6 +84,7 @@ Downloader.ps1      主程序（面板逻辑、下载调度、代理探测）
 | 下载出来的画质很糊 | 缺 `deno`，或 `yt-dlp` 版本过旧（面板启动会自动更新） |
 | 下载慢或卡住 | 把并发数调小，停止后重试 |
 | 窗口一闪就消失 | 多半被杀毒软件拦截，把整个文件夹加入信任名单 |
+| `安装依赖.bat` 卡住或失败 | 直连 GitHub 往往只有几十 KB/s；打开加速工具后重跑，脚本会自动走本地代理端口并逐条线路重试 |
 
 ## License
 
