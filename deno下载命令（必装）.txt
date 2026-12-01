@@ -1,0 +1,8 @@
+irm https://x.deno.js.cn/install.ps1 | iex
+
+打开powershell 以后 复制上方的代码   粘贴以后 点回车
+
+如何打开powershell?   
+两种方法
+1、win+R   输入 powershell
+2、右键点击电脑桌面右下角“开始”后 ，点击powshell 或者“终端”

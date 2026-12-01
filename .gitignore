@@ -1,0 +1,22 @@
+# 登录凭证：绝对不能提交
+cookies.txt
+cookies.txt.bak
+*.cookies
+*_cookies.txt
+
+# 下载产物与日志
+downloads/
+logs/
+*.log
+*.part
+*.ytdl
+
+# 二进制可执行文件（体积大，按 README 说明自行下载）
+*.exe
+
+# 系统与编辑器杂项
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
